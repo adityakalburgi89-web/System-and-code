@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYSTEM_ARCHITECT_95 - Blogs &amp; System Design</title>
+  <meta name="description" content="Nostalgic 90s portfolio of a distributed systems architect featuring blog posts, interactive system design blueprints, and an MS-DOS shell.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-teal-desktop"> <!-- Default classic Windows teal background -->
+
+  <div class="desktop-viewport">
+    
+    <!-- 1. DESKTOP SHORTCUTS AREA -->
+    <main class="desktop-icons-area" id="desktop-icons">
+      <!-- My Computer (Bio) -->
+      <button class="desktop-icon" id="shortcut-my-computer" aria-label="My Computer - Biography and Skills">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="24" height="18" fill="#C0C0C0" stroke="black" stroke-width="2"/>
+          <rect x="6" y="6" width="20" height="14" fill="#000" stroke="black" stroke-width="1"/>
+          <path d="M12 22 L14 26 H18 L20 22 Z" fill="#808080" stroke="black" stroke-width="2"/>
+          <rect x="8" y="26" width="16" height="2" fill="#808080" stroke="black" stroke-width="2"/>
+        </svg>
+        <span class="desktop-icon-label">My Computer</span>
+      </button>
+
+      <!-- Network Neighborhood (System Design) -->
+      <button class="desktop-icon" id="shortcut-network-neighborhood" aria-label="Network Neighborhood - System Design Portfolio">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="10" height="8" fill="#C0C0C0" stroke="black" stroke-width="2"/>
+          <rect x="20" y="2" width="10" height="8" fill="#C0C0C0" stroke="black" stroke-width="2"/>
+          <rect x="11" y="18" width="10" height="8" fill="#C0C0C0" stroke="black" stroke-width="2"/>
+          <path d="M7 10 V14 H25 V10 M16 14 V18" stroke="black" stroke-width="2" fill="none"/>
+        </svg>
+        <span class="desktop-icon-label">Network Neighborhood</span>
+      </button>
+
+      <!-- Internet Explorer (Blogs) -->
+      <button class="desktop-icon" id="shortcut-internet-explorer" aria-label="Internet Explorer - Blog Posts">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="12" fill="#FFFF00" stroke="black" stroke-width="2"/>
+          <path d="M4 16 H28 M16 4 C21 4 24 16 24 16 C24 16 21 28 16 28 C11 28 8 16 8 16 C8 16 11 4 16 4 Z" stroke="black" stroke-width="2" fill="none"/>
+          <path d="M6 10 Q16 14 26 10" stroke="#0000FF" stroke-width="4" fill="none"/>
+        </svg>
+        <span class="desktop-icon-label">Internet Explorer</span>
+      </button>
+
+      <!-- MS-DOS Prompt -->
+      <button class="desktop-icon" id="shortcut-dos-prompt" aria-label="MS-DOS Prompt - Shell Emulator">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="4" width="28" height="24" fill="#000000" stroke="black" stroke-width="2"/>
+          <rect x="4" y="6" width="24" height="3" fill="#808080"/>
+          <path d="M6 14 H10 M6 18 L10 16 L6 14 M12 18 H18" stroke="#00FF00" stroke-width="2" fill="none"/>
+        </svg>
+        <span class="desktop-icon-label">MS-DOS Prompt</span>
+      </button>
+
+      <!-- Recycle Bin (Easter Eggs) -->
+      <button class="desktop-icon" id="shortcut-recycle-bin" aria-label="Recycle Bin">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="8" width="20" height="20" fill="#C0C0C0" stroke="black" stroke-width="2"/>
+          <rect x="4" y="4" width="24" height="4" fill="#808080" stroke="black" stroke-width="2"/>
+          <line x1="11" y1="12" x2="11" y2="24" stroke="black" stroke-width="2"/>
+          <line x1="16" y1="12" x2="16" y2="24" stroke="black" stroke-width="2"/>
+          <line x1="21" y1="12" x2="21" y2="24" stroke="black" stroke-width="2"/>
+        </svg>
+        <span class="desktop-icon-label">Recycle Bin</span>
+      </button>
+    </main>
+
+    <!-- 2. DRAGGABLE WINDOWS TEMPLATE AREA -->
+    <!-- Window: My Computer (Biography) -->
+    <div class="win95-window win95-outset-deep" id="win-my-computer" style="top: 80px; left: 80px; width: 500px; display: none;">
+      <div class="window-titlebar">
+        <div class="titlebar-left">
+          <svg class="titlebar-icon" viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="18" fill="#C0C0C0" stroke="white" stroke-width="1"/><rect x="6" y="6" width="20" height="14" fill="#000"/><path d="M12 22 L14 26 H18 L20 22 Z" fill="#808080" stroke="black" stroke-width="1"/></svg>
+          <span class="window-title">My Computer</span>
+        </div>
+        <div class="titlebar-controls">
+          <button class="titlebar-btn btn-minimize" aria-label="Minimize">_</button>
+          <button class="titlebar-btn btn-maximize" aria-label="Maximize">⧠</button>
+          <button class="titlebar-btn btn-close" aria-label="Close">X</button>
+        </div>
+      </div>
+      <nav class="window-menubar">
+        <span class="window-menubar-item"><u>F</u>ile</span>
+        <span class="window-menubar-item"><u>E</u>dit</span>
+        <span class="window-menubar-item"><u>V</u>iew</span>
+        <span class="window-menubar-item"><u>H</u>elp</span>
+      </nav>
+      <div class="window-content content-yellow-pad">
+        <div class="bio-layout">
+          <div class="bio-photo-container">
+            <div>[ PHOTO_PLACEHOLDER ]<br><br>SYS_ARCHITECT</div>
+          </div>
+          <div class="bio-info-pane">
+            <h1 class="bio-title-text" id="bio-name">SYS_ARCHITECT_95</h1>
+            <p class="bio-tagline" id="bio-tagline">Building scalable distributed networks since Dial-Up was cool.</p>
+            <p class="bio-desc" id="bio-description"></p>
+            <hr class="hr-groove">
+            <h2 style="font-size:14px; font-family:'Arial Black', sans-serif;">TECHNICAL EXPERTISE</h2>
+            <ul class="bio-skills-list" id="bio-skills"></ul>
+            <hr class="hr-groove">
+            <h2 style="font-size:14px; font-family:'Arial Black', sans-serif;">NAVIGATIONAL LINKS</h2>
+            <ul class="bio-skills-list" id="bio-links" style="list-style-type: square;"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="window-resize-handle"></div>
+    </div>
+
+    <!-- Window: Network Neighborhood (System Design Blueprint) -->
+    <div class="win95-window win95-outset-deep" id="win-network-neighborhood" style="top: 100px; left: 140px; width: 850px; height: 500px; display: none;">
+      <div class="window-titlebar">
+        <div class="titlebar-left">
+          <svg class="titlebar-icon" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="10" height="8" fill="#C0C0C0" stroke="white" stroke-width="1"/><rect x="20" y="2" width="10" height="8" fill="#C0C0C0" stroke="white" stroke-width="1"/><path d="M7 10 V14 H25 V10 M16 14 V18" stroke="black" stroke-width="1" fill="none"/></svg>
+          <span class="window-title">Network Neighborhood - System Design Portfolio</span>
+        </div>
+        <div class="titlebar-controls">
+          <button class="titlebar-btn btn-minimize" aria-label="Minimize">_</button>
+          <button class="titlebar-btn btn-maximize" aria-label="Maximize">⧠</button>
+          <button class="titlebar-btn btn-close" aria-label="Close">X</button>
+        </div>
+      </div>
+      <nav class="window-menubar">
+        <span class="window-menubar-item"><u>F</u>ile</span>
+        <span class="window-menubar-item"><u>E</u>dit</span>
+        <span class="window-menubar-item"><u>V</u>iew</span>
+        <span class="window-menubar-item"><u>H</u>elp</span>
+      </nav>
+      <div class="window-content" style="background-color: var(--bg-color); padding: 12px;">
+        <div class="diagram-window-container">
+          <div class="diagram-selector-bar" id="diagram-selectors"></div>
+          <div class="diagram-desc-text" id="diagram-description"></div>
+          
+          <div class="diagram-viewer-area">
+            <!-- Left Side: Interactive SVG Canvas -->
+            <div class="diagram-canvas-container" id="diagram-canvas">
+              <svg class="diagram-svg-overlay" id="diagram-links-svg"></svg>
+              <!-- Nodes will be injected here via Javascript -->
+            </div>
+            
+            <!-- Right Side: Details Panel -->
+            <div class="diagram-details-panel win95-outset">
+              <div class="window-titlebar" style="height: 20px; font-size: 11px;">
+                <span>Component Properties</span>
+              </div>
+              <div class="diagram-details-content" id="diagram-details-body">
+                <p style="color: var(--muted-color); font-style: italic;">Click any hardware/software node in the diagram to inspect its parameters and retro characteristics.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="window-resize-handle"></div>
+    </div>
+
+    <!-- Window: Internet Explorer (Blogs Reader) -->
+    <div class="win95-window win95-outset-deep" id="win-internet-explorer" style="top: 120px; left: 200px; width: 680px; height: 480px; display: none;">
+      <div class="window-titlebar">
+        <div class="titlebar-left">
+          <svg class="titlebar-icon" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#FFFF00" stroke="white" stroke-width="1"/><path d="M4 16 H28 M16 4 C20 4 22 16 22 16" stroke="black" stroke-width="1"/></svg>
+          <span class="window-title">Microsoft Internet Explorer - Blog Reader</span>
+        </div>
+        <div class="titlebar-controls">
+          <button class="titlebar-btn btn-minimize" aria-label="Minimize">_</button>
+          <button class="titlebar-btn btn-maximize" aria-label="Maximize">⧠</button>
+          <button class="titlebar-btn btn-close" aria-label="Close">X</button>
+        </div>
+      </div>
+      <!-- Address bar (Authentic IE 4 style) -->
+      <div class="window-menubar" style="display: flex; align-items: center; border-bottom: 2px solid var(--border-dark); padding: 4px 8px; gap: 8px;">
+        <span style="font-size: 11px; font-weight: bold; color: var(--muted-color);">Address:</span>
+        <div class="win95-inset" style="flex-grow: 1; background: #fff; padding: 2px 6px; font-family: monospace; font-size: 12px; display: flex; align-items: center;">
+          http://www.sysarchitect95.net/blogs/<span id="ie-address-suffix"></span>
+        </div>
+      </div>
+      <div class="window-content" id="blog-content-area" style="background: #ffffff;">
+        <!-- Blog lists or detailed article will be injected here -->
+      </div>
+      <div class="window-resize-handle"></div>
+    </div>
+
+    <!-- Window: MS-DOS Prompt (Command Terminal) -->
+    <div class="win95-window win95-outset-deep" id="win-dos-prompt" style="top: 140px; left: 260px; width: 620px; height: 380px; display: none;">
+      <div class="window-titlebar">
+        <div class="titlebar-left">
+          <svg class="titlebar-icon" viewBox="0 0 32 32" fill="none"><rect x="2" y="4" width="28" height="24" fill="#000" stroke="white"/><path d="M6 14 H10 M6 18" stroke="#00FF00" stroke-width="1"/></svg>
+          <span class="window-title">MS-DOS Prompt</span>
+        </div>
+        <div class="titlebar-controls">
+          <button class="titlebar-btn btn-minimize" aria-label="Minimize">_</button>
+          <button class="titlebar-btn btn-maximize" aria-label="Maximize">⧠</button>
+          <button class="titlebar-btn btn-close" aria-label="Close">X</button>
+        </div>
+      </div>
+      <div class="window-content" style="padding: 0; background-color: #000; border: none; box-shadow: none;">
+        <div class="dos-container" id="dos-container">
+          <div class="dos-line">Microsoft(R) Windows 95<br>(C)Copyright Microsoft Corp 1981-1995.</div>
+          <div class="dos-line">Type 'HELP' for a list of retro commands.</div>
+          <div id="dos-history"></div>
+          <div class="dos-input-line">
+            <span class="dos-prompt">C:\WINDOWS&gt;</span>
+            <input type="text" class="dos-input" id="dos-input" autofocus autocomplete="off" spellcheck="false" aria-label="MS-DOS input prompt">
+          </div>
+        </div>
+      </div>
+      <div class="window-resize-handle"></div>
+    </div>
+
+    <!-- Window: Recycle Bin (Easter Eggs) -->
+    <div class="win95-window win95-outset-deep" id="win-recycle-bin" style="top: 160px; left: 320px; width: 450px; height: 300px; display: none;">
+      <div class="window-titlebar">
+        <div class="titlebar-left">
+          <svg class="titlebar-icon" viewBox="0 0 32 32" fill="none"><rect x="6" y="8" width="20" height="20" fill="#C0C0C0" stroke="white" stroke-width="1"/></svg>
+          <span class="window-title">Recycle Bin</span>
+        </div>
+        <div class="titlebar-controls">
+          <button class="titlebar-btn btn-minimize" aria-label="Minimize">_</button>
+          <button class="titlebar-btn btn-maximize" aria-label="Maximize">⧠</button>
+          <button class="titlebar-btn btn-close" aria-label="Close">X</button>
+        </div>
+      </div>
+      <nav class="window-menubar">
+        <span class="window-menubar-item"><u>F</u>ile</span>
+        <span class="window-menubar-item"><u>E</u>dit</span>
+        <span class="window-menubar-item"><u>V</u>iew</span>
+        <span class="window-menubar-item" id="empty-bin-btn"><u>E</u>mpty Recycle Bin</span>
+      </nav>
+      <div class="window-content" style="background-color: #fff;">
+        <div class="recycle-bin-container">
+          <p style="font-size:12px; font-weight: bold; width: 100%; text-align: left; border-bottom: 1.5px solid var(--border-dark); padding-bottom: 4px;">Deleted System Designs &amp; Drafts:</p>
+          <div class="recycle-bin-grid" id="recycle-bin-items">
+            <!-- Trash items inserted by JS -->
+          </div>
+        </div>
+      </div>
+      <div class="window-resize-handle"></div>
+    </div>
+
+    <!-- Window: Under Construction Alert -->
+    <div class="win95-window win95-outset-deep" id="win-under-construction" style="top: 200px; left: 240px; width: 420px; height: 260px; display: none;">
+      <div class="window-titlebar" style="background: linear-gradient(to right, #800000, #ff0000);">
+        <div class="titlebar-left">
+          <span class="window-title">WARNING: Site Under Construction!</span>
+        </div>
+        <div class="titlebar-controls">
+          <button class="titlebar-btn btn-close" aria-label="Close">X</button>
+        </div>
+      </div>
+      <div class="window-content content-yellow-pad" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px;">
+        <div class="bg-construction"></div>
+        <span class="blink-badge">DANGER! 1997 WEB BORDERS DETECTED</span>
+        <h3 style="font-family: 'Arial Black', Impact, sans-serif; font-size: 18px; color: var(--accent-red);">VISITOR WARNING</h3>
+        <p style="font-size: 12px; font-weight: bold;">This homepage is highly optimized for Dial-Up Modems and Netscape 4.0. Proceed at your own risk!</p>
+        <button class="win95-btn win95-btn-danger" id="close-construction-btn" style="width: 100px;">OK</button>
+        <div class="bg-construction"></div>
+      </div>
+    </div>
+
+    <!-- 3. START MENU OVERLAY -->
+    <div class="start-menu win95-outset-deep" id="start-menu">
+      <div class="start-menu-sidebar">
+        <div class="start-menu-sidebar-text">Windows<span>95</span></div>
+      </div>
+      <div class="start-menu-items">
+        <button class="start-menu-item" data-open="win-my-computer">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="4" width="24" height="18" fill="#C0C0C0" stroke="black" stroke-width="1"/></svg>
+          <strong>My Computer</strong>
+        </button>
+        <button class="start-menu-item" data-open="win-network-neighborhood">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="10" height="8" fill="#c0c0c0" stroke="black"/></svg>
+          <strong>Network Neighborhood</strong>
+        </button>
+        <button class="start-menu-item" data-open="win-internet-explorer">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="#ffff00" stroke="black"/></svg>
+          <strong>Internet Explorer</strong>
+        </button>
+        <button class="start-menu-item" data-open="win-dos-prompt">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="2" y="4" width="28" height="24" fill="#000" stroke="black"/></svg>
+          <strong>MS-DOS Prompt</strong>
+        </button>
+        <button class="start-menu-item" data-open="win-recycle-bin">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="6" y="8" width="20" height="20" fill="#C0C0C0" stroke="black"/></svg>
+          <strong>Recycle Bin</strong>
+        </button>
+        
+        <div class="start-menu-divider"></div>
+        
+        <button class="start-menu-item" id="shutdown-btn">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="black" stroke-width="2"/><line x1="16" y1="6" x2="16" y2="16" stroke="red" stroke-width="3"/></svg>
+          <strong>Shut Down...</strong>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. TASKBAR AREA (Start Menu, Programs Tray, Clock & Tray Icons) -->
+    <footer class="taskbar">
+      <div class="taskbar-left">
+        <!-- Start Button -->
+        <button class="win95-btn start-btn" id="start-btn" aria-haspopup="true" aria-expanded="false" aria-label="Start menu button">
+          <!-- Small Windows Flag Logo representation (Red, Green, Blue, Yellow panes) -->
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="2" width="6" height="5" fill="#FF0000" stroke="black" stroke-width="1"/>
+            <rect x="8" y="2" width="6" height="5" fill="#00AA00" stroke="black" stroke-width="1"/>
+            <rect x="1" y="8" width="6" height="5" fill="#0000FF" stroke="black" stroke-width="1"/>
+            <rect x="8" y="8" width="6" height="5" fill="#FFFF00" stroke="black" stroke-width="1"/>
+          </svg>
+          Start
+        </button>
+
+        <div class="hr-groove" style="height: 24px; width: 2px; margin: 0 4px; border-left: 2px solid var(--border-dark);"></div>
+        
+        <!-- Taskbar Applications Indicator Area -->
+        <div class="taskbar-apps" id="taskbar-apps-container" role="toolbar" aria-label="Running applications"></div>
+      </div>
+      
+      <!-- Taskbar System Tray -->
+      <div class="system-tray win95-inset">
+        <!-- Hit Counter -->
+        <div class="hit-counter" title="Total Visitors Since 1997" aria-label="Visitor counter">
+          <span>VISITORS: </span>
+          <span id="hit-count-value">00000</span>
+        </div>
+        
+        <div class="hr-groove" style="height: 18px; width: 2px; margin: 0 2px; border-left: 1.5px solid var(--border-dark);"></div>
+
+        <!-- Mute / Volume Speaker Icon -->
+        <button class="volume-toggle" id="volume-toggle-btn" aria-label="Toggle retro system sounds" style="background:none; border:none; color:inherit;">
+          <svg viewBox="0 0 24 24" fill="currentColor" id="volume-icon">
+            <!-- Speaker Playing -->
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+        </button>
+
+        <div class="hr-groove" style="height: 18px; width: 2px; margin: 0 2px; border-left: 1.5px solid var(--border-dark);"></div>
+
+        <!-- System Clock -->
+        <div id="clock-widget" role="timer" aria-label="System clock">12:00 PM</div>
+      </div>
+    </footer>
+
+    <!-- 5. ANNOUNCEMENT MARQUEE -->
+    <div class="marquee-container" role="marquee">
+      <div class="marquee-content">
+        <span>ALERT: MAIN LOAD BALANCER CPU SPUN TO 99%! JUST KIDDING... WELCOME TO MY HOME PAGE!</span>
+        <span style="color: var(--accent-yellow);">* NEW POST: Scaling systems to 10 Million Concurrent Users *</span>
+        <span style="color: var(--accent-red);">[!] WARNING: Dial-up connection speeds may apply [!]</span>
+        <span>VISIT THE MS-DOS COMMAND PROMPT TO UNLOCK EXCLUSIVE DIRECTORIES!</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Loading Scripts -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
