@@ -121,32 +121,39 @@
           <button class="titlebar-btn btn-maximize" aria-label="Maximize">⧠</button>
           <button class="titlebar-btn btn-close" aria-label="Close">X</button>
         </div>
-      </div>
-      <nav class="window-menubar">
-        <span class="window-menubar-item"><u>F</u>ile</span>
-        <span class="window-menubar-item"><u>E</u>dit</span>
-        <span class="window-menubar-item"><u>V</u>iew</span>
-        <span class="window-menubar-item"><u>H</u>elp</span>
       </nav>
       <div class="window-content" style="background-color: var(--bg-color); padding: 12px;">
         <div class="diagram-window-container">
           <div class="diagram-selector-bar" id="diagram-selectors"></div>
           <div class="diagram-desc-text" id="diagram-description"></div>
           
+          <!-- Visualizer Toolbar -->
+          <div class="diagram-toolbar win95-outset" style="display: flex; gap: 4px; padding: 4px; background-color: var(--bg-color); border-bottom: 2px solid var(--border-dark); align-items: center; flex-wrap: wrap; margin-bottom: 8px;">
+            <button class="win95-btn" id="tool-add-node" title="Add a new node to the canvas">Add Node</button>
+            <button class="win95-btn" id="tool-link-nodes" title="Toggle Connection Mode. Click Node A then Node B to connect.">Link Nodes</button>
+            <button class="win95-btn" id="tool-simulate" title="Animate traffic query path step-by-step">Simulate Traffic</button>
+            <button class="win95-btn" id="tool-clear-canvas" title="Clear all nodes and links">Clear Canvas</button>
+            <div style="flex-grow: 1;"></div>
+            <button class="win95-btn" id="tool-export" title="Export current diagram configuration">Export JSON</button>
+            <button class="win95-btn" id="tool-import" title="Import a previously saved configuration">Import JSON</button>
+          </div>
+          
           <div class="diagram-viewer-area">
             <!-- Left Side: Interactive SVG Canvas -->
-            <div class="diagram-canvas-container" id="diagram-canvas">
+            <div class="diagram-canvas-container" id="diagram-canvas" style="cursor: default;">
               <svg class="diagram-svg-overlay" id="diagram-links-svg"></svg>
+              <!-- Traffic Simulation Packet -->
+              <div id="simulation-packet" style="display: none; position: absolute; width: 12px; height: 12px; background-color: var(--accent-yellow); border: 2px solid #000; z-index: 100; transform: translate(-50%, -50%);"></div>
               <!-- Nodes will be injected here via Javascript -->
             </div>
             
-            <!-- Right Side: Details Panel -->
+            <!-- Right Side: Details / Edit Panel -->
             <div class="diagram-details-panel win95-outset">
               <div class="window-titlebar" style="height: 20px; font-size: 11px;">
                 <span>Component Properties</span>
               </div>
               <div class="diagram-details-content" id="diagram-details-body">
-                <p style="color: var(--muted-color); font-style: italic;">Click any hardware/software node in the diagram to inspect its parameters and retro characteristics.</p>
+                <p style="color: var(--muted-color); font-style: italic;">Click any hardware/software node in the diagram to inspect or modify its parameters.</p>
               </div>
             </div>
           </div>
@@ -347,6 +354,91 @@
         <span style="color: var(--accent-yellow);">* NEW POST: Scaling systems to 10 Million Concurrent Users *</span>
         <span style="color: var(--accent-red);">[!] WARNING: Dial-up connection speeds may apply [!]</span>
         <span>VISIT THE MS-DOS COMMAND PROMPT TO UNLOCK EXCLUSIVE DIRECTORIES!</span>
+      </div>
+    </div>
+
+    <!-- Dialog: Add Node -->
+    <div class="win95-window win95-outset-deep" id="win-dialog-add-node" style="position: absolute; top: 150px; left: 200px; width: 320px; height: auto; z-index: 6000; display: none; flex-direction: column; box-shadow: 5px 5px 15px rgba(0,0,0,0.3);">
+      <div class="window-titlebar" style="height: 22px; font-size: 11px;">
+        <div class="titlebar-left">
+          <span>Add New Node</span>
+        </div>
+        <div class="titlebar-controls">
+          <button class="titlebar-btn" id="dialog-add-node-close">X</button>
+        </div>
+      </div>
+      <div class="window-content" style="padding: 10px; background-color: var(--bg-color); border: 2px solid; border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark); box-shadow: inset 1px 1px 0 var(--border-darkest);">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div>
+            <label for="new-node-label" style="font-weight: bold; font-size: 12px; display: block; margin-bottom: 2px;">Node Name/Label:</label>
+            <input type="text" id="new-node-label" class="win95-inset" style="width: 100%; padding: 4px; background: #fff;" value="New Node">
+          </div>
+          <div>
+            <label for="new-node-type" style="font-weight: bold; font-size: 12px; display: block; margin-bottom: 2px;">Node Type:</label>
+            <select id="new-node-type" class="win95-inset" style="width: 100%; padding: 4px; background: #fff;">
+              <option value="client">Client (Browser/App)</option>
+              <option value="server">Server (Web/App)</option>
+              <option value="database">Database (SQL/NoSQL)</option>
+              <option value="cache">Cache Cluster (Redis/Memcached)</option>
+              <option value="network">Network/Gateway (Router/Proxy)</option>
+            </select>
+          </div>
+          <div>
+            <label for="new-node-details" style="font-weight: bold; font-size: 12px; display: block; margin-bottom: 2px;">Technical Description:</label>
+            <textarea id="new-node-details" class="win95-inset" style="width: 100%; height: 60px; padding: 4px; background: #fff; font-family: inherit; font-size: 11px;">Handles system actions and coordinates services.</textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+            <button class="win95-btn" id="dialog-add-node-ok" style="width: 70px;">OK</button>
+            <button class="win95-btn" id="dialog-add-node-cancel" style="width: 70px;">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialog: Connection Label -->
+    <div class="win95-window win95-outset-deep" id="win-dialog-link-nodes" style="position: absolute; top: 180px; left: 240px; width: 300px; z-index: 6000; display: none; flex-direction: column; box-shadow: 5px 5px 15px rgba(0,0,0,0.3);">
+      <div class="window-titlebar" style="height: 22px; font-size: 11px;">
+        <div class="titlebar-left">
+          <span>Create Connection</span>
+        </div>
+        <div class="titlebar-controls">
+          <button class="titlebar-btn" id="dialog-link-close">X</button>
+        </div>
+      </div>
+      <div class="window-content" style="padding: 10px; background-color: var(--bg-color); border: 2px solid; border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark); box-shadow: inset 1px 1px 0 var(--border-darkest);">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <p style="font-size: 11px; font-weight: bold;" id="dialog-link-nodes-desc">Connecting Node A to Node B</p>
+          <div>
+            <label for="link-label-input" style="font-weight: bold; font-size: 11px; display: block; margin-bottom: 2px;">Protocol/Label (e.g. HTTP, TCP, SQL):</label>
+            <input type="text" id="link-label-input" class="win95-inset" style="width: 100%; padding: 4px; background: #fff;" value="TCP">
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+            <button class="win95-btn" id="dialog-link-ok" style="width: 70px;">OK</button>
+            <button class="win95-btn" id="dialog-link-cancel" style="width: 70px;">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialog: Import JSON -->
+    <div class="win95-window win95-outset-deep" id="win-dialog-import" style="position: absolute; top: 160px; left: 220px; width: 380px; z-index: 6000; display: none; flex-direction: column; box-shadow: 5px 5px 15px rgba(0,0,0,0.3);">
+      <div class="window-titlebar" style="height: 22px; font-size: 11px;">
+        <div class="titlebar-left">
+          <span>Import Diagram Layout</span>
+        </div>
+        <div class="titlebar-controls">
+          <button class="titlebar-btn" id="dialog-import-close">X</button>
+        </div>
+      </div>
+      <div class="window-content" style="padding: 10px; background-color: var(--bg-color); border: 2px solid; border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark); box-shadow: inset 1px 1px 0 var(--border-darkest);">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <label for="import-json-textarea" style="font-weight: bold; font-size: 11px; display: block; margin-bottom: 2px;">Paste Layout JSON Data:</label>
+          <textarea id="import-json-textarea" class="win95-inset" style="width: 100%; height: 120px; padding: 4px; background: #fff; font-family: monospace; font-size: 10px;"></textarea>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+            <button class="win95-btn" id="dialog-import-ok" style="width: 70px;">Load</button>
+            <button class="win95-btn" id="dialog-import-cancel" style="width: 70px;">Cancel</button>
+          </div>
+        </div>
       </div>
     </div>
 
